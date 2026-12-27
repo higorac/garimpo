@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Garimpo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fundo vivo: manchas de luz quente que passam por trás do vidro -->
+  <div class="bg">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="blob b4"></div>
+    <div class="grain"></div>
+  </div>
+
+  <div class="app">
+    <aside class="sidebar glass">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 48 48"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--hi)"/><stop offset="1" style="stop-color:var(--orange-2)"/></linearGradient></defs><circle cx="20" cy="20" r="12" fill="none" style="stroke:var(--beige)" stroke-width="4"/><path d="M29 29l9 9" style="stroke:var(--beige)" stroke-width="5" stroke-linecap="round"/><path d="M14 22l3-7 6-2 5 4v5l-5 4h-6z" fill="url(#lg)"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">Garimpo</div>
+          <div class="brand-sub">caçador de pastas pesadas</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <button class="nav-item active" data-view="dashboard"><span class="ico" data-icon="home"></span>Painel</button>
+        <button class="nav-item" data-view="quick"><span class="ico" data-icon="bolt"></span>Limpeza rápida<span class="nav-badge hot" id="badge-quick"></span></button>
+        <button class="nav-item" data-view="heavy"><span class="ico" data-icon="folder"></span>Pastas pesadas<span class="nav-badge" id="badge-heavy"></span></button>
+        <button class="nav-item" data-view="files"><span class="ico" data-icon="file"></span>Arquivos grandes<span class="nav-badge" id="badge-files"></span></button>
+        <button class="nav-item" data-view="games"><span class="ico" data-icon="gamepad"></span>Jogos<span class="nav-badge" id="badge-games"></span></button>
+        <button class="nav-item" data-view="explore"><span class="ico" data-icon="compass"></span>Explorar</button>
+        <button class="nav-item" data-view="clean"><span class="ico" data-icon="broom"></span>Faxina sugerida<span class="nav-badge" id="badge-clean"></span></button>
+      </nav>
+
+      <div class="side-section">
+        <div class="side-title">Discos para vasculhar</div>
+        <div class="drive-chips" id="drive-chips"></div>
+      </div>
+
+      <div class="side-foot" id="side-foot">Nenhuma varredura ainda</div>
+      <nav class="nav" id="nav2">
+        <button class="nav-item" data-view="settings"><span class="ico" data-icon="gear"></span>Configurações</button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="view-title">Painel</h1>
+          <div class="view-sub" id="view-sub">Uma visão geral de onde mora o peso do seu PC</div>
+        </div>
+        <div class="top-actions">
+          <label class="search glass-lite">
+            <span class="ico" data-icon="search"></span>
+            <input id="search" placeholder="Filtrar por nome ou caminho…" autocomplete="off" spellcheck="false" />
+          </label>
+          <button class="btn-scan" id="btn-scan">
+            <span class="btn-scan-glow"></span>
+            <span class="ico" data-icon="radar"></span>
+            <span id="btn-scan-label">Vasculhar</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="view" id="view"></section>
+    </main>
+  </div>
+
+  <!-- Modal de confirmação -->
+  <div class="modal-wrap" id="modal" hidden>
+    <div class="modal glass">
+      <div class="modal-icon" id="modal-icon"><span class="ico" data-icon="trash"></span></div>
+      <h2 id="modal-title">Remover?</h2>
+      <div class="modal-name" id="modal-name"></div>
+      <div class="modal-path" id="modal-path"></div>
+      <div class="modal-size num" id="modal-size"></div>
+      <div class="modal-extra" id="modal-extra"></div>
+      <div id="modal-ctx"></div>
+      <div class="modal-warn" id="modal-warn"></div>
+      <label class="modal-check risk" id="modal-risk-wrap">
+        <input type="checkbox" id="modal-risk" />
+        <span>Li a análise acima e quero apagar mesmo assim.</span>
+      </label>
+      <label class="modal-check" id="modal-check-wrap">
+        <input type="checkbox" id="modal-check" />
+        <span>Quero apagar de vez (sem passar pela Lixeira). Não dá pra desfazer — mas é o único jeito de liberar o espaço na hora.</span>
+      </label>
+      <div class="modal-actions">
+        <button class="btn ghost" id="modal-cancel">Cancelar</button>
+        <button class="btn primary" id="modal-ok">Mover para a Lixeira</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+  <div class="sparkles" id="sparkles"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
